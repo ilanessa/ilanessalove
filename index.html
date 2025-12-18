@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>IlaNessa Study</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <div id="sidebar"></div>
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="img/happy_capy.png.png" alt="Логотип" width="50" />
+            <h1>Learn with love</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#home" class="nav-item active" data-section="home">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="#calendar" class="nav-item" data-section="calendar">
+                <i class="fas fa-calendar"></i>
+                <span>Календарь</span>
+            </a>
+            <a href="#lessons" class="nav-item" data-section="lessons">
+                <i class="fas fa-book"></i>
+                <span>Уроки</span>
+            </a>
+            <a href="#awards" class="nav-item" data-section="awards">
+                <i class="fas fa-medal"></i>
+                <span>Награды</span>
+            </a>
+            <a href="#help" class="nav-item" data-section="help">
+                <i class="fas fa-question-circle"></i>
+                <span>Справка</span>
+            </a>
+            <a href="#support" class="nav-item" data-section="support">
+                <i class="fas fa-headset"></i>
+                <span>Поддержка</span>
+            </a>
+        </nav>
+
+        <div class="user-profile">
+            <div class="avatar">К</div>
+            <div class="user-info">
+                <span class="username">Капибара</span>
+                <span class="level">Новичок</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- HOME -->
+        <section id="home" class="content-section active">
+            <div class="welcome-header">
+                <div class="capybara">
+                    <img src="img/capyreadbook.png" class="small-img" alt="" />
+                    <div class="welcome-text">
+                        <h2>안녕하세요! Учим корейский с IlaNessa!</h2>
+                        <p>Сегодня отличный день для нового урока!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Уроков пройдено</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Дней подряд</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Баллы</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <span class="stat-number">0ч</span>
+                        <span class="stat-label">Время обучения</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-section">
+                <h3>Недавняя активность</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">🎯</div>
+                        <div class="activity-text">Начни свой первый урок корейского!</div>
+                        <button class="start-btn" onclick="showSection('lessons')">Начать</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section id="calendar" class="content-section">
+            <div class="section-header">
+                <h2>📅 Календарь прогресса</h2>
+                <p>Следи за своими успехами каждый день</p>
+            </div>
+
+            <div class="calendar-header-wrapper">
+                <img src="img/unsleep_capy.png.png" alt="Капибара" class="calendar-capy" />
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="nav-btn" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="currentMonth">Январь 2025</h3>
+                    <button class="nav-btn" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-color completed"></div>
+                        <span>Уроки пройдены</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color today"></div>
+                        <span>Сегодня</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-details" id="dayDetails">
+                <h4>Детали дня</h4>
+                <p>Выберите дату в календаре, чтобы увидеть детали</p>
+            </div>
+        </section>
+
+        <!-- LESSONS -->
+        <section id="lessons" class="content-section">
+            <div class="section-header">
+                <h2>📖 Уроки корейского</h2>
+                <p>Изучай язык шаг за шагом!</p>
+                <img src="img/likelike.png" alt="Капибара" class="lesson-capy" />
+            </div>
+
+            <div class="lessons-categories">
+                <div class="category-card active" data-category="hangul">
+                    <div class="category-icon">🔤</div>
+                    <h3>Хангыль</h3>
+                    <p>Корейский алфавит</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                    <span class="progress-text">0%</span>
+                </div>
+
+                <div class="category-card" data-category="grammar">
+                    <div class="category-icon">📝</div>
+                    <h3>Грамматика</h3>
+                    <p>Лёгкие объяснения для всех уровней</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                    <span class="progress-text">0%</span>
+                </div>
+
+                <div class="category-card" data-category="words">
+                    <div class="category-icon">📚</div>
+                    <h3>Слова и фразы</h3>
+                    <p>Учите важные выражения</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                    <span class="progress-text">0%</span>
+                </div>
+            </div>
+
+            <!-- Модули Хангыль -->
+            <div class="lessons-content" id="hangulLessons">
+                <h3>Корейский алфавит: модули</h3>
+
+                <div class="lesson-types">
+                    <div class="lesson-type-card">
+                        <button class="section-btn"></button>
+                        <h4>Модуль 1</h4>
+                        <p>Согласные буквы: написание, произношение, примеры.</p>
+                        <a href="lessons/module1/module1.html" class="lesson-btn">Начать</a>
+                    </div>
+                    <div class="lesson-type-card">
+                        <h4>Модуль 2</h4>
+                        <p>Гласные буквы: написание, произношение, примеры.</p>
+                        <a href="lessons/module2/module2.html" class="lesson-btn">Начать</a>
+                    </div>
+                    <div class="lesson-type-card">
+                        <h4>Модуль 3</h4>
+                        <p>Парные согласные: произношение и примеры.</p>
+                        <a href="lessons/module3/module3.html" class="lesson-btn">Начать</a>
+                    </div>
+                    <div class="lesson-type-card">
+                        <h4>Модуль 4</h4>
+                        <p>Дифтонги: написание, произношение.</p>
+                        <a href="lessons/module4/module4.html" class="lesson-btn">Начать</a>
+                    </div>
+                    <div class="lesson-type-card">
+                        <h4>Модуль 5</h4>
+                        <p>Сборка слогов, чтение.</p>
+                        <a href="lessons/module5/module5.html" class="lesson-btn">Начать</a>
+                    </div>
+                    <div class="lesson-type-card">
+                        <h4>Модуль 6</h4>
+                        <p>Итоговая проверка алфавита.</p>
+                        <a href="lessons/module6/module6.html" class="lesson-btn">Начать</a>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Грамматика -->
+
+</section> <!-- конец секции lessons -->
+
+
+
+        <!-- HELP -->
+        <section id="help" class="content-section" style="position: relative;">
+            <img src="img/mine_book.png.png" alt="Капибара" class="help-kapibara" />
+
+            <div class="section-header">
+                <h2>❓ Справка и FAQ</h2>
+                <p>Найди ответы на свои вопросы</p>
+            </div>
+
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как начать обучение?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Начните с раздела «Хангыль». Это основа корейского языка!</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как работает календарь?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Фиолетовые точки показывают дни, когда вы прошли уроки.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Можно ли сбросить прогресс?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да! В настройках профиля.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как сохранить весь материал?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Зарегистрируйтесь через email — и весь прогресс сохранится.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUPPORT -->
+        <section id="support" class="content-section">
+            <div class="section-header">
+                <h2>📞 Поддержка</h2>
+                <p>Мы всегда готовы помочь!</p>
+            </div>
+
+            <div class="support-options">
+                <div class="support-card">
+                    <div class="support-icon">📧</div>
+                    <h3>Email поддержка</h3>
+                    <p>support@lovekorean.com</p>
+                    <button class="support-btn">Написать</button>
+                </div>
+                <img src="img/twin.png" alt="Капибара" class="support-twin" />
+                <img src="img/twin2.png" alt="Капибара" class="support-twin2" />
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav">
+        <a href="#home" class="mobile-nav-item active" data-section="home">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="#calendar" class="mobile-nav-item" data-section="calendar">
+            <i class="fas fa-calendar"></i>
+            <span>Календарь</span>
+        </a>
+        <a href="#lessons" class="mobile-nav-item" data-section="lessons">
+            <i class="fas fa-book"></i>
+            <span>Уроки</span>
+        </a>
+        <a href="#help" class="mobile-nav-item" data-section="help">
+            <i class="fas fa-question-circle"></i>
+            <span>Справка</span>
+        </a>
+    </nav>
+
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

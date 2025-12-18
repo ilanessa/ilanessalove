@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Метаданные и подключение шрифтов/иконок -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Модуль 1 — Согласные</title>
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Общий стиль -->
+    <link rel="stylesheet" href="../../css/style.css" />
+    <!-- Общий скрипт -->
+    <script src="../../js/script.js"></script>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- Боковое меню -->
+    <aside class="sidebar">
+        <!-- Логотип -->
+        <div class="logo">
+            <img src="img/happy_capy.png.png" alt="Логотип" width="50" />
+            <h1>Learn with love</h1>
+        </div>
+
+        <!-- Навигация по разделам -->
+        <nav class="sidebar-nav">
+            <!-- Главная -->
+            <a href="/../project/index.html#home" class="nav-item" data-section="home">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+
+            <!-- Календарь -->
+            <a href="/../project/index.html#calendar" class="nav-item" data-section="calendar">
+                <i class="fas fa-calendar"></i>
+                <span>Календарь</span>
+            </a>
+            <!-- Уроки -->
+            <a href="/../project/index.html#lessons" class="nav-item active" data-section="lessons">
+                <i class="fas fa-book"></i>
+                <span>Уроки</span>
+            </a>
+            <!-- Помощь -->
+            <a href="/../project/index.html" class="nav-item" data-section="help">
+                <i class="fas fa-question-circle"></i>
+                <span>Справка</span>
+            </a>
+            <!-- Поддержка -->
+            <a href="/../project/index.html#support" class="nav-item" data-section="support">
+                <i class="fas fa-headset"></i>
+                <span>Поддержка</span>
+            </a>
+        </nav>
+
+        <!-- Информация о пользователе -->
+        <div class="user-profile">
+            <div class="avatar">К</div>
+            <div class="user-info">
+                <span class="username">Капибара</span>
+                <span class="level">Новичок</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Основной контент урока -->
+    <main class="main-content">
+
+        <!-- Раздел урока -->
+        <section id="lesson-content" class="content-section active">
+            <div class="section-header">
+                <h2>📘 Модуль 1 — Согласные буквы</h2>
+                <p>Видео урок + объяснения + тест</p>
+            </div>
+
+            <!-- Видео урок -->
+            <div class="video-block">
+                <h3>🎥 Видео урок</h3>
+                <video width="100%" height="315" controls>
+                    <source src="Видео WhatsApp 2025-12-08 в 20.43.20_47bcb089.mp4" type="video/mp4" />
+                </video>
+                <p class="video-caption">🎓 Учим согласные буквы Хангыль</p>
+            </div>
+
+            <!-- Информация об уроке -->
+            <div class="lesson-info">
+                <h3>📘 Что ты изучишь в этом уроке</h3>
+                <ul>
+                    <li>Все согласные буквы Хангыль</li>
+                    <li>Как они пишутся</li>
+                    <li>Как произносятся</li>
+                    <li>Примеры слов</li>
+                </ul>
+                <p>После просмотра видео ты сможешь пройти тест, чтобы закрепить знания.</p>
+            </div>
+
+            <!-- Кнопки -->
+            <button class="lesson-btn" onclick="startTest()"> Начать тест</button>
+            <button class="lesson-btn" onclick="">Вернуться к уроку</button>
+
+        </section>
+
+        <!-- Раздел теста -->
+        <section id="module1-test" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2>📝 Тест: Согласные буквы</h2>
+                <p>Проверь свои знания</p>
+            </div>
+
+            <!-- Варианты вопросов -->
+            <form id="quizForm">
+                <!-- Вопрос 1 -->
+                <div class="quiz-question">
+                    <p>1. Какая буква в корейском алфавите соответствует звуку "g/k"?</p>
+                    <label><input type="radio" name="q1" value="wrong"> ㄴ</label><br>
+                    <label><input type="radio" name="q1" value="correct"> ㄱ</label><br>
+                    <label><input type="radio" name="q1" value="wrong"> ㄷ</label>
+                </div>
+                <!-- Вопрос 2 -->
+                <div class="quiz-question">
+                    <p>2. Какая буква произносится как "m"?</p>
+                    <label><input type="radio" name="q2" value="correct"> ㅁ</label><br>
+                    <label><input type="radio" name="q2" value="wrong"> ㅂ</label><br>
+                    <label><input type="radio" name="q2" value="wrong"> ㄹ</label>
+                </div>
+                <!-- Вопрос 3 -->
+                <div class="quiz-question">
+                    <p>3. Какая буква соответствует звуку "s"?</p>
+                    <label><input type="radio" name="q3" value="correct"> ㅅ</label><br>
+                    <label><input type="radio" name="q3" value="wrong"> ㅇ</label><br>
+                    <label><input type="radio" name="q3" value="wrong"> ㅈ</label>
+                </div>
+                <!-- Кнопка проверки -->
+                <button type="button" class="lesson-btn" onclick="checkQuiz()">Проверить ответы</button>
+            </form>
+
+            <!-- Результат теста -->
+            <div id="quizResult" style="margin-top: 20px; font-weight: bold;"></div>
+
+            <!-- Вернуться к уроку -->
+            <button class="lesson-btn" onclick="goBackToLesson()">Вернуться к уроку</button>
+        </section>
+            <!-- Раздел комментариев -->
+        <section class="comments">
+            <h2>Комментарии</h2>
+            <form id="commentForm">
+            <input type="text" placeholder="Добавить комментарий..." required>
+            <input type="file" accept="image/*" class="file-input-image">
+            <button type="submit" class="btn-submit">Отправить</button>
+        </form>
+            <!-- Список комментариев -->
+            <div id="commentsList"></div>
+        </section>
+        </main>
+        </div>
+            <!-- Скрипт для логики теста и навигации -->
+        <div>
+        <script>
+             // --- JS для теста и навигации ---
+
+     // Показать тест
+    function startTest() {
+        document.getElementById("lesson-content").style.display = "none";
+        document.getElementById("module1-test").style.display = "block";
+        document.getElementById("quizResult").innerHTML = "";
+        document.getElementById("quizForm").reset();
+    }
+
+    // Вернуться к уроку
+    function goBackToLesson() {
+        document.getElementById("module1-test").style.display = "none";
+        document.getElementById("lesson-content").style.display = "block";
+    }
+
+    // Проверка теста с подсветкой правильных и неправильных ответов
+    function checkQuiz() {
+        const totalQuestions = 3;
+        const form = document.getElementById("quizForm");
+        const result = document.getElementById("quizResult");
+
+        // Удаление подсветки ответов
+        const labels = form.querySelectorAll('label');
+        labels.forEach(l => l.classList.remove('correct-answer', 'wrong-answer'));
+
+        let score = 0;
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const radios = form['q' + i];
+            for (const radio of radios) {
+                const label = radio.parentElement;
+                if (radio.checked) {
+                    if (radio.value === 'correct') {
+                        score++;
+                        label.classList.add('correct-answer');
+                    } else {
+                        label.classList.add('wrong-answer');
+                    }
+                } else if (radio.value === 'correct') {
+                    // подсветка правильного ответа, если не выбран
+                    label.classList.add('correct-answer');
+                }
+            }
+        }
+
+        result.innerHTML = `Ты набрал(а) ${score} из ${totalQuestions} баллов!`;
+        if (score === totalQuestions) result.innerHTML += " 🎉 Отлично!";
+        else if (score > 0) result.innerHTML += " 😊 Почти правильно!";
+        else result.innerHTML += " 😢 Попробуй снова!";
+    }
+    </script>
+</div>
+</body>
+</html>
